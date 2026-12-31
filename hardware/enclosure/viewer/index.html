@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamCatcher Pod Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday product concept, calm and night-time, precise like an industrial design board
+   IDEA the presentation board an industrial designer pins up: the object large, parts called out, a spec block
+   PICTURE the live 3D model of the pod on the mask, which lifts out and explodes into its parts
+   COLOUR night indigo ground from the app (#0F2336), teal cradle (#7CD4C6), coral cue light (#FF6F61), amber accents
+   TYPE Manrope 800 for titles and figures, Manrope 400/600 for text
+   LAYOUT title row with key figures; full-width model with view buttons under it; then parts and specs in two columns, stacked on phones */
+:root{color-scheme:dark;--bg:#0b1a2a;--panel:#11263b;--edge:#21405c;--ink:#eef4f7;--mute:#9db3c4;--teal:#7CD4C6;--coral:#FF6F61;--amber:#FFC145}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:62ch}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{display:grid}
+.figs b{font-size:26px;font-weight:800;white-space:nowrap;line-height:1.1}
+.figs span{color:var(--mute);font-size:14px}
+.stage{position:relative;height:clamp(420px,62vh,680px);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#1d3d5c 0%,#0f2336 55%,#081422 100%);border:1px solid var(--edge)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+#tip{position:absolute;left:16px;top:14px;max-width:min(360px,70%);background:rgba(8,20,34,.86);border:1px solid var(--edge);border-radius:10px;padding:10px 14px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .15s}
+#tip b{display:block;font-size:15px;color:var(--ink)}
+#tip span{color:var(--mute)}
+.hint{position:absolute;right:14px;top:12px;font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,.tog{font:600 15px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover,.tog:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:#08202a;border-color:var(--teal)}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.tog{display:inline-flex;align-items:center;gap:8px;user-select:none}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog i{width:16px;height:16px;border-radius:4px;border:2px solid var(--mute);display:inline-block}
+.tog input:checked~i{background:var(--teal);border-color:var(--teal)}
+.slide{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+input[type=range]{accent-color:var(--coral);width:150px;height:44px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+h2{font-size:24px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em;font-weight:800}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.parts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:10px 8px;border-radius:8px;cursor:pointer}
+.parts li:hover,.parts li.on{background:var(--panel)}
+.parts i{width:14px;height:14px;border-radius:4px;margin-top:5px;border:1px solid rgba(255,255,255,.25)}
+.parts b{font-weight:600}
+.parts span{display:block;color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 0;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--mute);font-weight:400;width:38%;padding-right:12px}
+td{font-variant-numeric:tabular-nums}
+.note{margin:22px 0 0;padding:14px 16px;border-left:3px solid var(--amber);background:var(--panel);border-radius:0 8px 8px 0;font-size:15px}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.small{color:var(--mute);font-size:14px;margin-top:18px}
+code{font-size:14px;overflow-wrap:anywhere;color:var(--teal)}
+@media(max-width:760px){.stage{height:clamp(360px,52vh,480px)}.cols{grid-template-columns:minmax(0,1fr)}.hint{display:none}input[type=range]{width:120px}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>DreamCatcher pod</h1>
+    <p class="lede">A small plastic pod holds the PCB and battery. It clicks into a soft cradle sewn into the mask, and lifts out so you can charge it and wash the mask.</p>
+  </div>
+  <div class="figs" id="figs">
+    <div><b id="f-size">52 × 30 × 8.4 mm</b><span>Pod, without sensor dome</span></div>
+    <div><b>≈ 14 g</b><span>Pod with battery</span></div>
+    <div><b>150 mAh</b><span>About 3 nights per charge</span></div>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <div class="stage" id="stage">
+    <div id="load">Loading model…</div>
+    <div id="tip"></div>
+    <div class="hint">Drag to turn · scroll or pinch to zoom · tap a part</div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View">
+      <button id="v-worn" aria-pressed="true">On the mask</button>
+      <button id="v-lift" aria-pressed="false">Lift out</button>
+      <button id="v-explode" aria-pressed="false">Exploded</button>
+      <button id="v-eye" aria-pressed="false">Eye side</button>
+    </div>
+    <label class="slide" for="explode">Explode <input type="range" id="explode" min="0" max="100" value="0"></label>
+    <label class="tog"><input type="checkbox" id="t-mask" checked><i></i>Mask</label>
+    <label class="tog"><input type="checkbox" id="t-glass"><i></i>See-through shell</label>
+  </div>
+</div></main>
+
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Parts</h2>
+    <ul class="parts" id="parts"></ul>
+  </div>
+  <div>
+    <h2>Specs</h2>
+    <table>
+      <tbody id="specs"></tbody>
+    </table>
+    <div class="note">
+      <p><b>Sensor distance.</b> The firmware notes say the QTR sensor works best 3 to 6 mm from the eyelid. The dome sticks 3.5 mm out of the pod and reaches through the mask into the eye cup, so the sensor should end up roughly 4 to 7 mm from a closed eye, depending on the face. Dome height is one number in the build script, so it's easy to change after trying it on.</p>
+      <p><b>USB-C is covered while worn.</b> The cradle wall hides the port, so nothing hard presses on your face and the pod has to come out to charge.</p>
+    </div>
+    <p class="small">This is a concept, not a finished design. Parts, battery and weight are estimates for a custom board built around an ESP32-PICO-MINI-02, which uses the same pins as the current firmware. The printable STL files and the build script are in <code>hardware/enclosure/</code> in the repo.</p>
+  </div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>
+{
+const PARTS = [
+  {k:'pod_top', n:'Top shell', d:'Printed or moulded PC/ABS cap. Holes for the button and the charging light, a crescent moon pressed into the top, and a groove all round that the cradle snaps into.', c:'#eceef0', x:28, m:{r:.45}},
+  {k:'button_cap', n:'Button', d:'Wakes the pod for pairing (does what the reset button does today). Sits flush so it is hard to press by accident in your sleep.', c:'#FF6F61', x:36, m:{r:.5}},
+  {k:'light_pipe', n:'Charge light pipe', d:'Carries the amber charging LED up to the top shell.', c:'#FFE6C8', x:30, m:{r:.2}},
+  {k:'battery', n:'LiPo battery, 402025', d:'150 mAh, 25 × 20 × 4 mm, held down with foam tape. At a few mA overnight that is about three nights.', c:'#d0b25c', x:18, m:{r:.35,mt:.2}},
+  {k:'esp32_module', n:'ESP32-PICO-MINI-02', d:'Bluetooth module, 13.2 × 16.6 mm. Same chip family and pins as the current dev board (cue LED on 26, sensor power 27, sensor input 32).', c:'#20242c', x:11, m:{r:.4}, also:['esp32_can']},
+  {k:'usb_c', n:'USB-C port and charger', d:'Charges the battery. Covered by the cradle while you wear the mask.', c:'#bec2c8', x:10, m:{r:.25,mt:.9}, also:['charger_ic','passives','charge_led','button','battery_wires']},
+  {k:'pcb', n:'PCB, 47 × 25.4 mm', d:'Two-layer, 1 mm thick. The eye sensor and cue LEDs are on the underside, inside the dome. Corners are cut away for the magnets.', c:'#183a4e', x:8, m:{r:.5}},
+  {k:'ir_sensor', n:'IR eye sensor (QRE1113)', d:'The part at the heart of the QTR-1A, mounted straight on the board. It looks at the eyelid through the window.', c:'#141418', x:3, m:{r:.4}, also:['cue_led_a','cue_led_b']},
+  {k:'pod_bottom', n:'Bottom tray', d:'Eye-side half of the pod, with the sensor dome, four magnet pockets and ribs that hold the PCB.', c:'#eceef0', x:0, m:{r:.45}},
+  {k:'magnets', n:'Magnets, 6 × 2 mm', d:'Four in the pod and four in the cradle. They pull the pod into place, and the snap bead stops it sliding.', c:'#aab0ba', x:-6, m:{r:.25,mt:.9}},
+  {k:'pod_window', n:'IR window', d:'Dark red PC that lets infrared through, so the sensor works and the cue LEDs shine through, and keeps out skin and dust.', c:'#5a1a24', x:-12, m:{r:.15,o:.75}},
+  {k:'mask_cradle', n:'Cradle (sewn into the mask)', d:'Soft TPU, about 85A. A flange with stitch holes sews into the mask, a bead around the top snaps into the pod groove, and a notch on one side gives your finger a grip.', c:'#7CD4C6', x:null, m:{r:.7}, also:['cradle_magnets']},
+  {k:'mask', n:'Sleep mask', d:'Contoured foam mask with deep eye cups. The cradle sits over the left eye, and a hole through the foam lets the sensor dome reach the eye cup.', c:'#22284e', x:null, m:{r:.95}, also:['strap_0','strap_1']},
+];
+const SPECS = [
+  ['Pod size','52 × 30 × 8.4 mm, plus a 3.5 mm sensor dome'],
+  ['Cradle size','71 × 49 × 8.8 mm, including the sewing flange'],
+  ['Shell walls','1.4 mm sides, 1.2 mm top and bottom'],
+  ['Shell joint','Tongue and groove with four snap bumps, no screws'],
+  ['Holding force','4 pairs of N52 6 × 2 mm magnets plus a TPU bead'],
+  ['Board','ESP32-PICO-MINI-02, QRE1113 IR sensor, 2 red cue LEDs, USB-C, LiPo charger'],
+  ['Battery','150 mAh LiPo, 402025'],
+  ['Materials','Shell PC/ABS (PETG for prototypes), window IR-pass PC, cradle TPU 85A'],
+  ['Prototype print','Shells 0.12 mm layers, window side down; cradle in TPU at 0.2 mm'],
+];
+
+const COL = {esp32_can:'#c4c8ce', charger_ic:'#1e1e22', passives:'#9a7a5a', charge_led:'#FFC145', button:'#2a2a2e', battery_wires:'#c83232', cue_led_a:'#FF6F61', cue_led_b:'#FF6F61', cradle_magnets:'#aab0ba', strap_0:'#1a1f3d', strap_1:'#1a1f3d'};
+const $ = id => document.getElementById(id);
+$('parts').innerHTML = PARTS.map(p => `<li data-k="${p.k}"><i style="background:${p.c}"></i><div><b>${p.n}</b><span>${p.d}</span></div></li>`).join('');
+$('specs').innerHTML = SPECS.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+
+const stage = $('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+THREE.ColorManagement.legacyMode = false;
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 40;
+controls.maxDistance = 900;
+
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x1a1428, 0.75));
+const key = new THREE.DirectionalLight(0xfff3e6, 1.5); key.position.set(160, 220, 260); scene.add(key);
+const rim = new THREE.DirectionalLight(0x7cd4c6, 0.8); rim.position.set(-240, 80, -200); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-150, -120, 200); scene.add(fill);
+
+const byName = {}, info = {};
+const podParts = [];
+let podFrame = null;
+PARTS.forEach(p => { info[p.k] = p; (p.also || []).forEach(a => info[a] = p); });
+
+const state = {lift:0, explode:0, glass:false};
+const target = {lift:0, explode:0};
+let camTo = null;
+
+const VIEWS = {
+  worn:   {pos:[75, 50, 225], at:[10, 0, -12], lift:0, explode:0},
+  lift:   {pos:[170, 95, 165], at:[34, 8, 4], lift:1, explode:0},
+  explode:{pos:[210, 70, 170], at:[34, 2, 10], lift:1, explode:1},
+  eye:    {pos:[-20, -40, -230], at:[12, 0, -12], lift:0, explode:0},
+};
+function setView(v){
+  const s = VIEWS[v];
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(b.id === 'v-' + v));
+  target.lift = s.lift; target.explode = s.explode;
+  $('explode').value = s.explode * 100;
+  camTo = {pos:new THREE.Vector3(...s.pos), at:new THREE.Vector3(...s.at)};
+  if (reduce) { camera.position.copy(camTo.pos); controls.target.copy(camTo.at); state.lift = target.lift; state.explode = target.explode; camTo = null; }
+}
+['worn','lift','explode','eye'].forEach(v => $('v-' + v).addEventListener('click', () => setView(v)));
+$('explode').addEventListener('input', e => {
+  target.explode = e.target.value / 100;
+  if (target.explode > 0) target.lift = 1;
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', 'false');
+});
+$('t-mask').addEventListener('change', e => ['mask','strap_0','strap_1'].forEach(n => byName[n] && (byName[n].visible = e.target.checked)));
+$('t-glass').addEventListener('change', e => { state.glass = e.target.checked; applyGlass(); });
+
+function applyGlass(){
+  ['pod_top','pod_bottom'].forEach(n => {
+    const m = byName[n]; if (!m) return;
+    m.material.transparent = state.glass; m.material.opacity = state.glass ? 0.22 : 1; m.material.depthWrite = !state.glass; m.material.needsUpdate = true;
+  });
+}
+
+let hi = null;
+function highlight(k){
+  if (hi) hi.forEach(m => m.material.emissive.setHex(0));
+  hi = null;
+  for (const li of document.querySelectorAll('.parts li')) li.classList.toggle('on', li.dataset.k === k);
+  const tip = $('tip');
+  if (!k) { tip.style.opacity = 0; return; }
+  const p = info[k];
+  hi = Object.keys(byName).filter(n => info[n] === p).map(n => byName[n]);
+  hi.forEach(m => m.material.emissive.setHex(0x1c3a40));
+  tip.innerHTML = `<b>${p.n}</b><span>${p.d}</span>`;
+  tip.style.opacity = 1;
+}
+$('parts').addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return;
+  const p = info[li.dataset.k];
+  if (p.x !== null && state.explode < 0.5) setView('explode');
+  highlight(li.dataset.k);
+  stage.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'nearest'});
+});
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(Object.values(byName).filter(m => m.visible && !(state.glass && (m.name === 'pod_top' || m.name === 'pod_bottom'))), false);
+  highlight(hits.length ? hits[0].object.name : null);
+});
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < 520 ? 38 : 32;
+  camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage);
+
+// The page's security policy blocks fetching data: URIs, so read the glTF JSON ourselves,
+// decode its embedded buffer and hand the loader an in-memory GLB.
+async function loadModel(url){
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const total = +res.headers.get('Content-Length') || 0;
+  const reader = res.body.getReader(), chunks = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    $('load').textContent = total ? `Loading model… ${Math.round(got / total * 100)}%` : `Loading model… ${Math.round(got / 1024)} KB`;
+  }
+  const json = JSON.parse(await new Blob(chunks).text());
+  // join every embedded buffer into one binary chunk, 4-byte aligned
+  const starts = [], parts = [];
+  let size = 0;
+  for (const buf of json.buffers) {
+    const raw = atob(buf.uri.slice(buf.uri.indexOf(',') + 1));
+    const u = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+    starts.push(size); parts.push(u);
+    size += Math.ceil(u.length / 4) * 4;
+  }
+  const bin = new Uint8Array(size);
+  parts.forEach((u, i) => bin.set(u, starts[i]));
+  for (const v of json.bufferViews) { v.byteOffset = (v.byteOffset || 0) + starts[v.buffer]; v.buffer = 0; }
+  json.buffers = [{byteLength: bin.length}];
+  const enc = new TextEncoder().encode(JSON.stringify(json));
+  const jLen = Math.ceil(enc.length / 4) * 4, bLen = Math.ceil(bin.length / 4) * 4;
+  const glb = new Uint8Array(12 + 8 + jLen + 8 + bLen);
+  const dv = new DataView(glb.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true);
+  dv.setUint32(12, jLen, true); dv.setUint32(16, 0x4E4F534A, true);
+  glb.fill(0x20, 20, 20 + jLen); glb.set(enc, 20);
+  const o = 20 + jLen;
+  dv.setUint32(o, bLen, true); dv.setUint32(o + 4, 0x004E4942, true);
+  glb.set(bin, o + 8);
+  return new Promise((ok, fail) => new THREE.GLTFLoader().parse(glb.buffer, '', ok, fail));
+}
+
+loadModel('model.json').then(gltf => {
+  $('load').remove();
+  gltf.scene.traverse(o => {
+    if (o.name === 'pod_frame') podFrame = o;
+    if (!o.isMesh) return;
+    const p = info[o.name] || {m:{r:.5}};
+    o.geometry.deleteAttribute('normal');
+    o.geometry = THREE.BufferGeometryUtils.toCreasedNormals(o.geometry, Math.PI / (o.name.startsWith('mask') || o.name.startsWith('strap') ? 2.5 : 5));
+    o.material = new THREE.MeshStandardMaterial({color: new THREE.Color(COL[o.name] || p.c || '#cccccc'), roughness: p.m.r, metalness: p.m.mt || 0, transparent: !!p.m.o, opacity: p.m.o || 1});
+    if (o.name === 'cue_led_a' || o.name === 'cue_led_b') o.material.emissive = new THREE.Color(0x000000);
+    byName[o.name] = o;
+    o.userData.base = o.position.clone();
+  });
+  Object.values(byName).forEach(m => { if (m.parent === podFrame && !['mask_cradle','cradle_magnets'].includes(m.name)) podParts.push(m); });
+  scene.add(gltf.scene);
+  scene.rotation.x = 0;
+  setView('worn');
+  if (camTo) { camera.position.copy(camTo.pos); controls.target.copy(camTo.at); }
+  camTo = null;
+}).catch(err => { $('load').textContent = 'The model could not be loaded (' + (err && err.message || err) + ').'; });
+
+const offset = name => {
+  if (name === 'esp32_can') return info.esp32_module.x;
+  const p = info[name];
+  if (name === 'cue_led_a' || name === 'cue_led_b') return 3;
+  if (['charger_ic','passives','charge_led','button','battery_wires'].includes(name)) return 8;
+  return p && p.x !== null ? p.x : 0;
+};
+
+const clock = new THREE.Clock();
+function frame(){
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const k = reduce ? 1 : 1 - Math.exp(-dt * 5);
+  state.lift += (target.lift - state.lift) * k;
+  state.explode += (target.explode - state.explode) * k;
+  for (const m of podParts) m.position.z = m.userData.base.z + state.lift * 34 + state.explode * offset(m.name) * 1.6;
+  if (camTo) {
+    camera.position.lerp(camTo.pos, k); controls.target.lerp(camTo.at, k);
+    if (camera.position.distanceTo(camTo.pos) < 0.5) camTo = null;
+  }
+  const t = clock.elapsedTime;
+  const glow = state.lift < 0.05 ? 0 : (Math.sin(t * 2.4) > 0.6 ? 1 : 0);
+  ['cue_led_a','cue_led_b'].forEach(n => byName[n] && byName[n].material.emissive.setHex(glow ? 0xff3b2e : 0));
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+resize();
+requestAnimationFrame(frame);
+renderer.domElement.addEventListener('pointerdown', () => { camTo = null; });
+}
+</script>
+</body>
+</html>
