@@ -15,6 +15,17 @@ presses on the eye.
 
 ![Eye sensor board, front](dreamcatcher-eye-sensor/docs/front.png)
 
+> **Safety: this is worn on the face during sleep.**
+> - **Never charge it while it is worn.** Nothing on the board prevents it. There is no
+>   battery temperature sensor, and the charger chip alone gives off 0.1-0.2 W, enough to
+>   make a hot spot against skin.
+> - **Only use a cell with its own protection circuit.** The board has no fuse, no
+>   under-voltage cut-off and no reverse-polarity protection.
+> - Keep the main board and battery off the skin: put them in a rigid case with padding.
+>
+> The wires to the eye boards carry only signals and LED drive, each limited by a
+> resistor (100 Ω or more), not the battery or the bare 3.3 V supply.
+
 **This design has not been built yet.** It passes an automated test suite (see
 [What has been checked](#what-has-been-checked)), but no board has been manufactured or
 powered. Read [Before you order](#before-you-order) first.
@@ -86,8 +97,10 @@ cables, but the signals are not I2C, so don't plug a Qwiic device in.
 
 ## Before you order
 
-1. **Pick the battery.** The charger is set to 100 mA (R3 = 10 kΩ), which suits a cell
-   of 100 mAh or more. For another charge current use R3 = 1000 / amps. Use a cell with
+1. **Pick the battery.** The charger is set to 100 mA (R3 = 10 kΩ). Check the cell's
+   datasheet: many small cells ask for 0.5C, which means 200 mAh or more at this
+   setting, and 100 mAh is the smallest that keeps it to 1C. For another charge current
+   use R3 = 1000 / amps (20 kΩ gives 50 mA). Use a cell with
    its own protection circuit (most pouch cells with leads have one); the board has no
    under-voltage cut-off of its own. The leads solder to the two pads marked + and −.
    There is no reverse-polarity protection, so check the lead colours against the
@@ -143,6 +156,9 @@ panelised by JLCPCB if their minimum size for assembly requires it.
   RX, BOOT, GND, BAT+, BAT-) are named on the back of the board.
 - **Mounting.** The boards have no mounting holes; the case should hold them by the
   edges.
+- **Case.** These boards do not fit the concept pod in [`enclosure/`](enclosure). The pod
+  is drawn for one 47 x 25.4 mm board with the eye sensor on it, and its inside is
+  49.2 mm long, shorter than this 50 mm board.
 
 ## Firmware changes
 
