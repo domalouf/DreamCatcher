@@ -15,6 +15,7 @@ Bluetooth, shows a report of it the next morning, and keeps a dream journal.
 | [`arduino/DreamCatcher_v3/`](arduino/DreamCatcher_v3) | The mask firmware. Its [README](arduino/DreamCatcher_v3/README.md) explains how REM is detected, how to tune it and the Bluetooth messages |
 | [`arduino/IR_Stuff/`](arduino/IR_Stuff), [`arduino/storageCheck/`](arduino/storageCheck) | Small test sketches for the eye sensor and the ESP32's storage |
 | [`arduino/libraries/`](arduino/libraries) | The QTRSensors library used by the `IR_Stuff` sketch |
+| [`hardware/`](hardware) | PCB design for the mask: a main board and an eye sensor board. Not built yet, see its [README](hardware/README.md) |
 | [`hardware/enclosure/`](hardware/enclosure) | Concept case for the mask: a removable pod and the cradle that holds it |
 | [`ToDoList.txt`](ToDoList.txt) | Ideas and things still to do |
 
